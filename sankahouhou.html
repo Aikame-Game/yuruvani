@@ -187,29 +187,114 @@
                 </div>
 
 
-                <section id="join-section">
+<section id="join-section">
                     <h2 style="text-align: left; border-left: 5px solid #2dabff; padding-left: 15px;">参加方法</h2>
-                    <b>サーバは24時間起動しています&#33;</b>サーバの起動状況は、<a href="faq.html">こちら</a>のサーバーステータスで確認できます。</p>
-                    <p>サーバーは現在ホワイトリストを解除しています。お気軽にご参加ください。<br>平日の日中、23時以降は荒らし対策のため、ホワイトリストを有効にすることがあります。ご了承ください。</br>
-                    </p>
+                    <p><b>サーバは24時間起動しています&#33;</b>サーバの起動状況は、<a href="faq.html">こちら</a>のサーバーステータスで確認できます。</p>
+                    <p>サーバーは現在ホワイトリストを解除しています。お気軽にご参加ください。<br>平日の日中、23時以降は荒らし対策のため、ホワイトリストを有効にすることがあります。ご了承ください。</p>
 
-                    </p>
+                    <style>
+                        .addr-row {
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 8px;
+                            flex-wrap: wrap;
+                        }
+                        .copy-btn {
+                            padding: 4px 10px;
+                            font-size: 13px;
+                            background: #2dabff;
+                            color: #fff;
+                            border: none;
+                            border-radius: 4px;
+                            cursor: pointer;
+                            width: auto;
+                        }
+                        .copy-btn:hover {
+                            opacity: 0.88;
+                        }
+                        .copy-btn.copied {
+                            background: #28a745;
+                        }
+                        .xbox-btn {
+                            display: inline-block;
+                            padding: 4px 10px;
+                            font-size: 13px;
+                            background: #107c10;
+                            color: #fff !important;
+                            text-decoration: none;
+                            border-radius: 4px;
+                            line-height: 1.4;
+                        }
+                        .xbox-btn:hover {
+                            opacity: 0.88;
+                        }
+                    </style>
+
                     <table class="ta1">
                         <tr>
                             <th>JAVA版</th>
-                            <td>アドレスは<b>mc.yuruvani543.f5.si</b>
-                                <hr>バージョン<b>「1.21.11」</b>を推奨（他のバージョンからも参加可能）
+                            <td>
+                                <div class="addr-row">
+                                    <span>アドレスは<b id="java-addr">mc.yuruvani543.f5.si</b></span>
+                                    <button type="button" class="copy-btn" onclick="copyText('java-addr', this)">コピー</button>
+                                </div>
+                                <hr>バージョン<b>「26.3」</b>を推奨（他のバージョンからも参加可能）
                             </td>
                         </tr>
                         <tr>
-                            <s><th>統合版</th></s>
-                            </s><td>アドレスは<b>be.yuruvani543.f5.si</b></s>
+                            <th>統合版</th>
+                            <td>
+                                <del>アドレスは<b>be.yuruvani543.f5.si</b></del>
                                 <hr><b>最新バージョンのみ</b>
-                                <del><hr>ポート番号は<b>13560</b></del>
-                                <strong><hr>現在はyuruvani543へフレンド申請をして、参加してください。</strong>
+                                <del><hr>ポート番号は<b>x</b></del>
+                                <hr>
+                                <div class="addr-row">
+                                    <strong>現在は <b id="be-gamertag">yuruvani543</b> へフレンド申請をして、参加してください。</strong>
+                                    <button type="button" class="copy-btn" onclick="copyText('be-gamertag', this)">IDをコピー</button>
+                                    <a href="https://www.xbox.com/play/user/yuruvani543" target="_blank" rel="noopener noreferrer" class="xbox-btn">Xboxプロフィールを開く</a>
+                                </div>
                             </td>
                         </tr>
                     </table>
+
+                    <script>
+                        function copyText(elementId, btn) {
+                            const target = document.getElementById(elementId);
+                            if (!target) return;
+                            const text = target.textContent.trim();
+
+                            const onSuccess = () => {
+                                const originalText = btn.textContent;
+                                btn.textContent = "コピーしました";
+                                btn.classList.add("copied");
+                                setTimeout(() => {
+                                    btn.textContent = originalText;
+                                    btn.classList.remove("copied");
+                                }, 1800);
+                            };
+
+                            if (navigator.clipboard && window.isSecureContext) {
+                                navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+                            } else {
+                                fallbackCopy(text, onSuccess);
+                            }
+                        }
+
+                        function fallbackCopy(text, onSuccess) {
+                            const ta = document.createElement("textarea");
+                            ta.value = text;
+                            ta.style.position = "fixed";
+                            ta.style.opacity = "0";
+                            document.body.appendChild(ta);
+                            ta.select();
+                            try {
+                                document.execCommand("copy");
+                                onSuccess();
+                            } finally {
+                                document.body.removeChild(ta);
+                            }
+                        }
+                    </script>
                 </section>
                 <!--隠すやつ-->
                 <script>
